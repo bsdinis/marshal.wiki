@@ -9,9 +9,6 @@ One idea is to re-implement in Go. The reasoning is the following:
 * This makes for a good exercise in Go
 * Go is fun, and I need to learn it
 
-## Endianness
-Right now, types are being converted to binary via `memcpy`. This doesn't take the endianness of the architecture into account. Must fix to allow for true machine independence.
-
 ## Unions
 Unions are tricky. It is non-obvious how to implement this. But it would be nice.
 
@@ -44,8 +41,8 @@ If a peer is running two interfaces, it probably has two `.m` files. It is neces
 
 There is a lot of work to do.
 Critical work is:
-* Endianness 
-* Namespaces
+* Namespaces 
+* Function Call ID
 
 Without this, the language is broken.
 
@@ -53,5 +50,3 @@ The re-implementation will probably happen somewhere during Summer '19
 Easy additions, such as C++ compatibility and Enums, will probably be pushed to after the re-implementation.
 
 Hard, but non critical problems, such as C++ generation and Unions, will be in the back-burner.
-
-The function call id problem will probably be pushed to after the easy additions.
