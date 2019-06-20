@@ -34,9 +34,10 @@ Basically the problem comes as following: when a call is made, the executor may 
 
 Especially if the functions on the executor execute in an asynchronous model (ie: the handler simply registers that there is work to be done, and that is postumally handled).
 
-To some extent, this is a user-level problem, and can be solved in different ways. At the top of my head:
-* The caller maintains a map of executors to a list of functions codes.  When it receives a response from a specific peer, it parses it and matches on that list
-* The executor maintains a similar scheme, with clients and functions. It remains to be figured out which client called what. One way is to include a client id on the function call.
+Right now, the support for this is the issuing of tickets. The client gives an id --- a ticket --- to a call. A function call can be assigned to the client because of the communication channel. This means that a client can be solely responsible for the identification of the call.
+
+Maybe there is a better way.
+
 
 ## Namespaces
 If a peer is running two interfaces, it probably has two `.m` files. It is necessary to differentiate the two. This is currently being done. Either the basename for the file is used or a specified argument or (if the code coms from stdin) there is no namespace.
@@ -45,10 +46,6 @@ If a peer is running two interfaces, it probably has two `.m` files. It is neces
 # Conclusion
 
 There is a lot of work to do.
-Critical work is:
-* Function Call ID
-
-Without this, the language is broken.
 
 The re-implementation will probably happen somewhere during Summer '19
 Easy additions, such as C++ compatibility and Enums, will probably be pushed to after the re-implementation.
