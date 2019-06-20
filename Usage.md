@@ -44,7 +44,7 @@ int resp_f_marshal(uint8_t *, ssize_t sz, long);
 This may seem a lot, but in fact, you need only use the `_register` functions one each, at initialization, so that the correct handlers are called, and the `func_f_marshal` should be called, after a buffer of size `funf_f_sz` has been allocd, with the arguments at the end.
 
 Note that, barring some esoteric situations, you probably don't need to use:
-* the typedefinitions
+* the type definitions
 * the function code
 * the the response size constant
 
@@ -63,7 +63,7 @@ When the executor is ready to reply, a buffer with the necessary space for the r
 That is (basically) it.
 ## The Anatomy of a `.m` file
 An `.m` file can have four types of instructions, all reminiscent of C code.
-The first two are boring: type instantiations and typedefinitions.
+The first two are boring: type instantiations and type definitions.
 
 Example:
 ```C
