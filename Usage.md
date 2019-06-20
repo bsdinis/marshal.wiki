@@ -33,15 +33,17 @@ The following is generated:
 uint8_t const func_f_code = 1;
 ssize_t const func_f_sz = sizeof(uint8_t) + sizeof(double) + sizeof(char);
 ssize_t const resp_f_sz = sizeof(uint8_t) + sizeof(long));
-typedef int (* func_f_handler_t)(double, char);
-typedef int (* resp_f_handler_t)(long);
+typedef int (* func_f_handler_t)(uint32_t, double, char);
+typedef int (* resp_f_handler_t)(uint32_t, long);
 int func_f_register(func_f_handler_t);
 int resp_f_register(resp_f_handler_t);
-int func_f_marshal(uint8_t *, ssize_t sz, double d, char c);
-int resp_f_marshal(uint8_t *, ssize_t sz, long);
+int func_f_marshal(uint8_t *, ssize_t sz, uint32_t ticket, double d, char c);
+int resp_f_marshal(uint8_t *, ssize_t sz, uint32_t ticket, long);
 ```
 
 This may seem a lot, but in fact, you need only use the `_register` functions one each, at initialization, so that the correct handlers are called, and the `func_f_marshal` should be called, after a buffer of size `funf_f_sz` has been allocd, with the arguments at the end.
+
+Note that there is an inserted element: the ticket; this is given by the client to identify a function call. The server may use it for bookkeeping and so can the client --- this way, we solve a lot of problems. 
 
 Note that, barring some esoteric situations, you probably don't need to use:
 * the type definitions
