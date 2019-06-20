@@ -10,13 +10,13 @@ One idea is to re-implement in Go. The reasoning is the following:
 * Go is fun, and I need to learn it
 
 ## Endianness
-Right now, types are being converted to binary via `memcpy`. This doesn't take the endianness of the architecture into account. Must fix to allow for true machine independence
+Right now, types are being converted to binary via `memcpy`. This doesn't take the endianness of the architecture into account. Must fix to allow for true machine independence.
 
 ## Unions
-Unions are tricky. It is non-obvious how to implement this. But it would be nice
+Unions are tricky. It is non-obvious how to implement this. But it would be nice.
 
 ## Enums
-Enums are probably feasible, in the same spirit as the typedefs are now being done
+Enums are probably feasible, in the same spirit as the typedefs are now being done.
 
 ## C++ compatibility
 This is relatively easy (spit 'extern C' around)
