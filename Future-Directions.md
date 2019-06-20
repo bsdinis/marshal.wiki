@@ -9,6 +9,10 @@ One idea is to re-implement in Go. The reasoning is the following:
 * This makes for a good exercise in Go
 * Go is fun, and I need to learn it
 
+## Arrays
+Kind of tricky, but should be relatively easy to do if the length is known at compile time (similar semantics to C having real arrays if they are wrapped by a struct).
+Very useful (namely for passing around bytes).
+
 ## Unions
 Unions are tricky. It is non-obvious how to implement this. But it would be nice.
 
@@ -35,13 +39,13 @@ To some extent, this is a user-level problem, and can be solved in different way
 * The executor maintains a similar scheme, with clients and functions. It remains to be figured out which client called what. One way is to include a client id on the function call.
 
 ## Namespaces
-If a peer is running two interfaces, it probably has two `.m` files. It is necessary to differentiate the two. In C, prepending a namespace identifier to the function calls would do it.
+If a peer is running two interfaces, it probably has two `.m` files. It is necessary to differentiate the two. This is currently being done. Either the basename for the file is used or a specified argument or (if the code coms from stdin) there is no namespace.
+**Note**: in the re-implementation, add a `namespace` keyword. Either a value is assigned and sets the namespace for that file or C++-style namespaces are used.
 
 # Conclusion
 
 There is a lot of work to do.
 Critical work is:
-* Namespaces 
 * Function Call ID
 
 Without this, the language is broken.
