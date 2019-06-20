@@ -98,12 +98,13 @@ The most interesting type of declaration is the function call. You define the fu
 ## Compiler Options
 If you run `marshal -h` you can get all the options.
 ```
-usage: marshal [-h] [-H [header.h]] [-c [source.c]] [-p] [code [code ...]]
+   usage: marshal.py [-h] [-H [header.h]] [-c [source.c]] [-p] [-n namespace]
+                  [interface.m [interface.m ...]]
 
 Marshal Compiler
 
 positional arguments:
-  code           marshal src files .m
+  interface.m    marshal source files
 
 optional arguments:
   -h, --help     show this help message and exit
@@ -112,6 +113,8 @@ optional arguments:
   -c [source.c]  generate C source code; optionally generates a specific .c
                  file
   -p             generate function prototypes for the C file
+  -n namespace   prefix all public facing functions with namespace_ ; the
+                 default is the name of the file (minus extension)
 ```
 
 If a `code.m` file is provided, the `code.h` and `code.c` files are generated, unless the `-H` or `-c` flags are given with the positional value. 
