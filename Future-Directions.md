@@ -1,6 +1,6 @@
 Here are the intended future directions:
 
-## Re implementation
+## Re-implementation
 As it should be clear by now, this is a hack.
 Python is not great for this, and **this compiler is a prototype**.
 
@@ -8,10 +8,6 @@ One idea is to re-implement in Go. The reasoning is the following:
 * The inbuilt concurrency model allows for a cute situation: you can spawn the lexer and the parser as go-routines and the lexer emits tokens to the parser, who generates the AST
 * This makes for a good exercise in Go
 * Go is fun, and I need to learn it
-
-## Arrays
-Kind of tricky, but should be relatively easy to do if the length is known at compile time (similar semantics to C having real arrays if they are wrapped by a struct).
-Very useful (namely for passing around bytes).
 
 ## Unions
 Unions are tricky. It is non-obvious how to implement this. But it would be nice.
@@ -38,6 +34,10 @@ Right now, the support for this is the issuing of tickets. The client gives an i
 
 Maybe there is a better way.
 
+
+## Multiple Return
+There is no good reason to disallow multiple return values; the reason it isn't implemented is a technical one (it would be an extra burden to our hacked, brittle scanner).
+The workaround involves defining a wrapper struct. 
 
 ## Namespaces
 If a peer is running two interfaces, it probably has two `.m` files. It is necessary to differentiate the two. This is currently being done. Either the basename for the file is used or a specified argument or (if the code coms from stdin) there is no namespace.
