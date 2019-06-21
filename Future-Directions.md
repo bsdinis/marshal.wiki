@@ -43,11 +43,18 @@ The workaround involves defining a wrapper struct.
 If a peer is running two interfaces, it probably has two `.m` files. It is necessary to differentiate the two. This is currently being done. Either the basename for the file is used or a specified argument or (if the code coms from stdin) there is no namespace.
 **Note**: in the re-implementation, add a `namespace` keyword. Either a value is assigned and sets the namespace for that file or C++-style namespaces are used.
 
+## Include introspection
+Go to the input files, check if they exist and add the typedef mappings to the symbol table.
+Maybe add necessary structs to the ast;
+Probably the best way to go about it is by parsing the `.m` file first, and then parse the `.h`'s taking into account what is needed (this way, the recursion can be limited significantly --- it stops when there are no more files or there are no more needed name/type/constant resolutions)
+
+
+
 # Conclusion
 
 There is a lot of work to do.
 
 The re-implementation will probably happen somewhere during Summer '19
 Easy additions, such as C++ compatibility and Enums, will probably be pushed to after the re-implementation.
-
+A hard problem will be include introspection, but that comes after the easy ones.
 Hard, but non critical problems, such as C++ generation and Unions, will be in the back-burner.
